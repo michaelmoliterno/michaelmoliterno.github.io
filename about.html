@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Moliterno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #222;
+      --text: #e8e8e8;
+      --muted: #888;
+      --accent: #4f7ef7;
+      --accent-dim: rgba(79, 126, 247, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-child { border-bottom: none; }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+    nav .logo {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+    nav ul a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+      transition: color 0.15s;
+    }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    #hero {
+      padding: 100px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .hero-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #6b94f9; text-decoration: none; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { border-color: #444; color: var(--text); text-decoration: none; }
+
+    /* Section headings */
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 40px;
+    }
+    h2 span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Projects */
+    .project-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .project-card:hover {
+      border-color: #333;
+      background: #181818;
+    }
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 16px;
+    }
+    .project-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .project-link {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s;
+    }
+    .project-card:hover .project-link { color: var(--accent); }
+    .project-desc {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    /* Experience */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 24px;
+    }
+    .exp-meta {
+      padding-top: 2px;
+    }
+    .exp-date {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .exp-role {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .exp-company {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .exp-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .skill-group h3 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .skill-group ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .skill-group ul li {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Contact */
+    #contact p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+    .contact-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 13px;
+      color: #444;
+    }
+
+    @media (max-width: 600px) {
+      .exp-item { grid-template-columns: 1fr; }
+      .exp-meta { margin-bottom: 6px; }
+      nav ul { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <span class="logo">Michael Moliterno</span>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <section id="hero">
+      <div class="eyebrow">Chicago, IL</div>
+      <h1>Analytics leader.<br>Builder on the side.</h1>
+      <p class="hero-sub">
+        I run marketing measurement and data infrastructure at a behavioral health company.
+        Outside of that, I build consumer apps — mostly sports and home-related — using the same
+        AI-native, systems-first approach I bring to my day job.
+      </p>
+      <div class="hero-links">
+        <a href="mailto:michaelmoliterno@gmail.com" class="btn btn-primary">Get in touch</a>
+        <a href="https://linkedin.com/in/michaelmoliterno" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/michaelmoliterno" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects <span>/ side work</span></h2>
+      <div class="project-grid">
+
+        <a href="https://cutlineclub.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+          <div class="project-card">
+            <div class="project-header">
+              <span class="project-name">Cut Line Club</span>
+              <span class="project-link">cutlineclub.com ↗</span>
+            </div>
+            <p class="project-desc">
+              A golf major pool app — commishes build leagues, players draft golfers before each major,
+              and the app scores picks in real time as the tournament unfolds. Handles league management,
+              a live draft room, scoring, leaderboards, and email invites.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Next.js</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Tailwind</span>
+              <span class="tag">PGA Tour API</span>
+              <span class="tag">Vercel</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://whocarries.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+          <div class="project-card">
+            <div class="project-header">
+              <span class="project-name">Who Carries</span>
+              <span class="project-link">whocarries.com ↗</span>
+            </div>
+            <p class="project-desc">
+              A home inventory and insurance app for couples and households — track what you own,
+              who it belongs to, and what it's covered by. Built with a partner-sharing model so
+              two people can manage a shared inventory together.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Next.js</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Tailwind</span>
+              <span class="tag">Vercel</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://thebestboxscore.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+          <div class="project-card">
+            <div class="project-header">
+              <span class="project-name">The Best Box Score</span>
+              <span class="project-link">thebestboxscore.com ↗</span>
+            </div>
+            <p class="project-desc">
+              An MLB box score site focused on pitch-level detail — every at-bat sequenced,
+              every called strike and ball surface-graded. Built for the kind of baseball fan
+              who wants to know exactly what happened, not just the final line.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Next.js</span>
+              <span class="tag">MLB Statcast</span>
+              <span class="tag">Vercel</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience <span>/ brief</span></h2>
+      <div class="exp-list">
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2022 – Present</div>
+          </div>
+          <div>
+            <div class="exp-role">Head of GTM Engineering</div>
+            <div class="exp-company">NOCD (Noto)</div>
+            <div class="exp-body">
+              Own marketing measurement for a late-Series-C behavioral health company — multi-touch attribution,
+              paid-channel pipelines (Google, Meta, TikTok, YouTube), cohort and funnel modeling, forecasting,
+              and BI. Thought partner to Growth leadership including the CGO. AI-native: LLMs, agents, and MCP
+              tooling connected to the marketing stack daily.
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2021 – 2025</div>
+          </div>
+          <div>
+            <div class="exp-role">Owner / President</div>
+            <div class="exp-company">Innovative Surfaces (Termolino Co)</div>
+            <div class="exp-body">
+              Acquired and operated a ~$1.5M flooring dealership. Ran full P&L with a 4-person team,
+              automated operations to near-absentee status within a year, and sold to an employee on
+              chosen terms.
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2016 – 2021</div>
+          </div>
+          <div>
+            <div class="exp-role">Senior Data Scientist / Design Lead</div>
+            <div class="exp-company">Datascope Analytics → IDEO</div>
+            <div class="exp-body">
+              Data science consulting across healthcare, retail, financial services, and telecom.
+              Led client engagements end-to-end and shipped ML-fueled data products — demand forecasting,
+              patient prioritization, product recommendation, NLP social listening.
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2010 – 2014</div>
+          </div>
+          <div>
+            <div class="exp-role">Senior Consultant, Federal Practice</div>
+            <div class="exp-company">Deloitte Consulting</div>
+            <div class="exp-body">
+              Federal-scale engineering: TSA border-crossing case management, IRS tax-record modernization,
+              No Fly List database reconciliation across 10M+ rows. Promoted Analyst → Consultant → Senior Consultant.
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2006 – 2010</div>
+          </div>
+          <div>
+            <div class="exp-role">B.S. Systems Engineering / B.A. Economics</div>
+            <div class="exp-company">University of Virginia</div>
+            <div class="exp-body">
+              High Distinction. Thesis developed into an IEEE Best Paper Award (2010 IEEE SIEDS).
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Analytics</h3>
+          <ul>
+            <li>Multi-touch attribution</li>
+            <li>Cohort & funnel modeling</li>
+            <li>Forecasting & pacing</li>
+            <li>Experimentation</li>
+            <li>Metric standardization</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data Stack</h3>
+          <ul>
+            <li>BigQuery (advanced SQL)</li>
+            <li>Dataform / dbt</li>
+            <li>Python (expert)</li>
+            <li>Airflow / Luigi</li>
+            <li>Rill, Mixpanel, GA4</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>AI / ML</h3>
+          <ul>
+            <li>LLM applications & agents</li>
+            <li>MCP server development</li>
+            <li>RAG pipelines</li>
+            <li>Forecasting models</li>
+            <li>NLP, recommenders</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Engineering</h3>
+          <ul>
+            <li>Next.js / React</li>
+            <li>Supabase / PostgreSQL</li>
+            <li>Tailwind CSS</li>
+            <li>Vercel</li>
+            <li>Google Cloud / AWS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Open to interesting conversations — analytics leadership, side-project collaborations, or anything in between.</p>
+      <div class="contact-links">
+        <a href="mailto:michaelmoliterno@gmail.com" class="btn btn-primary">michaelmoliterno@gmail.com</a>
+        <a href="https://linkedin.com/in/michaelmoliterno" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/michaelmoliterno" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      © 2026 Michael Moliterno
+    </div>
+  </footer>
+
+</body>
+</html>
